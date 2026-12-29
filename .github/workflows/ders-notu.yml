@@ -1,0 +1,165 @@
+name: Ders notu incelemesi
+on:
+  issues:
+    types: [opened]
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+jobs:
+  hazirla:
+    if: startsWith(github.event.issue.body, '### Sınıf, dönem ve ders') && contains(github.event.issue.body, '### Ders dosyaları')
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Ekleri doğrula ve inceleme önerisi aç
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          ALLOWED=[
+            "1. Sınıf · Güz · Algoritma ve Programlama I",
+            "1. Sınıf · Güz · Bilgisayar Mühendisliğine Giriş",
+            "1. Sınıf · Güz · Lineer Cebir",
+            "1. Sınıf · Güz · Matematik I",
+            "1. Sınıf · Güz · Fizik I",
+            "1. Sınıf · Güz · Atatürk İlkeleri ve İnkılâp Tarihi I",
+            "1. Sınıf · Güz · Türk Dili I",
+            "1. Sınıf · Güz · İngilizce I",
+            "1. Sınıf · Bahar · Algoritma ve Programlama II",
+            "1. Sınıf · Bahar · Ayrık Matematik",
+            "1. Sınıf · Bahar · Bilişim Hukuku ve Etiği",
+            "1. Sınıf · Bahar · Matematik II",
+            "1. Sınıf · Bahar · Fizik II",
+            "1. Sınıf · Bahar · Atatürk İlkeleri ve İnkılâp Tarihi II",
+            "1. Sınıf · Bahar · Türk Dili II",
+            "1. Sınıf · Bahar · İngilizce II",
+            "2. Sınıf · Güz · Diferansiyel Denklemler",
+            "2. Sınıf · Güz · Matematik III",
+            "2. Sınıf · Güz · Elektrik ve Elektronik Devreler",
+            "2. Sınıf · Güz · Nesne Yönelimli Programlama I",
+            "2. Sınıf · Güz · Veri Yapıları",
+            "2. Sınıf · Güz · İş Sağlığı ve Güvenliği I",
+            "2. Sınıf · Güz · İngilizce III",
+            "2. Sınıf · Bahar · Mühendislik Matematiği",
+            "2. Sınıf · Bahar · Lojik Devreler ve Tasarımı",
+            "2. Sınıf · Bahar · Nesne Yönelimli Programlama II",
+            "2. Sınıf · Bahar · Olasılık ve İstatistik",
+            "2. Sınıf · Bahar · Mesleki Yabancı Dil",
+            "2. Sınıf · Bahar · Proje Yönetimi ve Organizasyonu",
+            "2. Sınıf · Bahar · İş Sağlığı ve Güvenliği II",
+            "3. Sınıf · Güz · Mikroişlemciler",
+            "3. Sınıf · Güz · Veri Tabanı Yönetimi",
+            "3. Sınıf · Güz · Sayısal Çözümleme",
+            "3. Sınıf · Güz · Algoritma Analizi",
+            "3. Sınıf · Güz · Yapay Zeka",
+            "3. Sınıf · Güz · Staj I",
+            "3. Sınıf · Bahar · Bilgisayar Mimarisi",
+            "3. Sınıf · Bahar · İşletim Sistemleri",
+            "3. Sınıf · Bahar · Sistem Programlama",
+            "3. Sınıf · Bahar · Biçimsel Diller ve Otomata Teorisi",
+            "3. Sınıf · Bahar · Bilgisayar Ağları",
+            "3. Sınıf · Bahar · Programlama Dilleri",
+            "4. Sınıf · Güz · Dönem Projesi",
+            "4. Sınıf · Güz · Ağ ve Veri Güvenliği",
+            "4. Sınıf · Güz · Mühendislik Tasarımı",
+            "4. Sınıf · Güz · Staj II",
+            "4. Sınıf · Bahar · Bitirme Projesi",
+            "4. Sınıf · Bahar · Yazılım Mühendisliği",
+            "4. Sınıf · Bahar · Paralel ve Dağıtık Programlama"
+          ]
+          import os, json, re, base64, urllib.request, urllib.parse, urllib.error, unicodedata
+          from pathlib import Path
+          
+          EVENT=json.loads(Path(os.environ['GITHUB_EVENT_PATH']).read_text())
+          ISSUE=EVENT['issue']
+          N=int(ISSUE['number'])
+          REPO=os.environ['GITHUB_REPOSITORY']
+          BRANCH=f'not-onay/{N}'
+          BASE='https://api.github.com/repos/'+REPO
+          
+          def api(path, data=None):
+              req=urllib.request.Request(BASE+path, None if data is None else json.dumps(data).encode(),
+                  {'Authorization':'Bearer '+os.environ['GH_TOKEN'], 'Content-Type':'application/json', 'User-Agent':'amasya-notlari'})
+              with urllib.request.urlopen(req,timeout=60) as response:
+                  return json.load(response)
+          
+          def comment(text):
+              api(f'/issues/{N}/comments', {'body':text})
+          
+          class SafeRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, req, fp, code, msg, headers, newurl):
+                  target=urllib.parse.urlsplit(newurl)
+                  if target.scheme!='https' or target.netloc not in {'github.com','objects.githubusercontent.com','github-production-user-asset-6210df.s3.amazonaws.com','user-images.githubusercontent.com','private-user-images.githubusercontent.com','github-production-user-asset-6210df.s3.us-east-1.amazonaws.com'}:
+                      raise ValueError('Geçersiz ek yönlendirmesi')
+                  return super().redirect_request(req,fp,code,msg,headers,newurl)
+          
+          def download(url):
+              req=urllib.request.Request(url,headers={'User-Agent':'amasya-notlari'})
+              with urllib.request.build_opener(SafeRedirect()).open(req,timeout=45) as response:
+                  data=response.read(25*1024**2+1)
+              if len(data)>25*1024**2: raise ValueError('Boyut sınırı aşıldı')
+              if data.startswith(b'%PDF-'): ext='pdf'
+              elif data.startswith(b'\xff\xd8\xff'): ext='jpg'
+              elif data.startswith(b'\x89PNG\r\n\x1a\n'): ext='png'
+              elif data.startswith(b'PK\x03\x04'):
+                  import io, zipfile
+                  with zipfile.ZipFile(io.BytesIO(data)) as z:
+                      names=z.namelist()
+                      if '[Content_Types].xml' not in names or any(s.lower().endswith('vbaproject.bin') for s in names): raise ValueError('Office biçimi')
+                      ext=next(e for fn,e in [('word/document.xml','docx'),('ppt/presentation.xml','pptx'),('xl/workbook.xml','xlsx')] if fn in names)
+              else: raise ValueError('Desteklenmeyen dosya')
+              if ext in ('jpg','png') and len(data)>10*1024**2: raise ValueError('Görsel boyutu')
+              return data,ext
+          
+          def prepare(body):
+              body=body.replace('\r','').strip()
+              course,sep,attachments=body.partition('### Ders dosyaları')
+              selected=course.removeprefix('### Sınıf, dönem ve ders').strip()
+              if not sep or selected not in ALLOWED: raise ValueError('Ders seçimi')
+              folder='Mühendislik Fakültesi/Bilgisayar Mühendisliği/'+selected.replace(' · ','/')
+              links=re.findall(r'https://github\.com/user-attachments/(?:assets/[a-fA-F0-9-]{32,36}|files/[0-9]+/[^\s<>"\)\]]+)',attachments)
+              if not 1<=len(links)<=10 or len(set(links))!=len(links) or len(links)!=attachments.count('https://') or 'http://' in attachments:
+                  raise ValueError('Ek bağlantıları')
+              files=[]
+              total=0
+              for i,url in enumerate(links,1):
+                  data,ext=download(url)
+                  total+=len(data)
+                  if total>100*1024**2: raise ValueError('Toplam boyut')
+                  stem=urllib.parse.unquote(url.split('/')[-1]).rsplit('.',1)[0] if '/files/' in url else 'Görsel'
+                  stem=re.sub(r'[^\w -]',' ',unicodedata.normalize('NFC',stem)).strip()[:65] or 'Not'
+                  files.append((f'{folder}/{stem} - {N}-{i:02d}.{ext}',data))
+              return selected,files
+          
+          def publish(selected,files):
+              head=api('/commits/main')
+              base=head['commit']['tree']['sha']
+              listing=api('/git/trees/'+base+'?recursive=1')
+              existing={entry['path'].casefold() for entry in listing['tree']}
+              if listing['truncated'] or any(p.casefold() in existing for p,_ in files): raise ValueError('Dosya çakışması')
+              entries=[]
+              for path,data in files:
+                  blob=api('/git/blobs',{'encoding':'base64','content':base64.b64encode(data).decode()})
+                  entries.append({'path':path,'mode':'100644','type':'blob','sha':blob['sha']})
+              tree=api('/git/trees',{'base_tree':base,'tree':entries})
+              title=f'{selected} · {len(files)} dosya (#{N})'
+              commit=api('/git/commits',{'message':title,'parents':[head['sha']],'tree':tree['sha']})
+              if api(f'/issues/{N}')['body']!=ISSUE['body']: raise ValueError('Gönderim değişti')
+              api('/git/refs',{'ref':'refs/heads/'+BRANCH,'sha':commit['sha']})
+              pr=api('/pulls',{'base':'main','head':BRANCH,'title':title,'body':f'Closes #{N}\n\nGönderilen {len(files)} dosyayı **Files changed** sekmesinde kontrol et. Uygunsa **Merge pull request** ile birlikte yayımla. Uygun değilse **Close pull request** ile reddet.\n\n'+'\n'.join('- '+chr(96)+p+chr(96) for p,_ in files)})
+              comment('Dosyalar yönetici incelemesine hazır. Ana arşive henüz eklenmedi. '+pr['html_url'])
+          
+          if __name__=='__main__':
+              try:
+                  selected,files=prepare(ISSUE['body'])
+              except Exception:
+                  comment('Dosyalar hazırlanamadı. GitHub’a doğrudan yüklenmiş, birbirinden farklı 1–10 PDF, JPG, PNG, DOCX, PPTX veya XLSX kullan. Boyutları kontrol edip yeni bir gönderim yap. Hiçbir dosya ana arşive eklenmedi.')
+                  raise
+              try:
+                  publish(selected,files)
+              except Exception:
+                  comment('Otomatik aktarım tamamlanamadı. Yönetici Actions sekmesindeki Ders notu incelemesi kaydını ve açık önerileri kontrol edebilir.')
+                  raise
+          PY
