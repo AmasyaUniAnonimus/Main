@@ -14,6 +14,7 @@ body:
     id: ders
     attributes:
       label: Sınıf, dönem ve ders
+      description: "Dersini bulamazsan kendi döneminin sonundaki Başka ders… seçeneğini seç."
       options:
         - "1. Sınıf · Güz · Algoritma ve Programlama I"
         - "1. Sınıf · Güz · Bilgisayar Mühendisliğine Giriş"
@@ -23,6 +24,7 @@ body:
         - "1. Sınıf · Güz · Atatürk İlkeleri ve İnkılâp Tarihi I"
         - "1. Sınıf · Güz · Türk Dili I"
         - "1. Sınıf · Güz · İngilizce I"
+        - "1. Sınıf · Güz · Başka ders…"
         - "1. Sınıf · Bahar · Algoritma ve Programlama II"
         - "1. Sınıf · Bahar · Ayrık Matematik"
         - "1. Sınıf · Bahar · Bilişim Hukuku ve Etiği"
@@ -31,6 +33,7 @@ body:
         - "1. Sınıf · Bahar · Atatürk İlkeleri ve İnkılâp Tarihi II"
         - "1. Sınıf · Bahar · Türk Dili II"
         - "1. Sınıf · Bahar · İngilizce II"
+        - "1. Sınıf · Bahar · Başka ders…"
         - "2. Sınıf · Güz · Diferansiyel Denklemler"
         - "2. Sınıf · Güz · Matematik III"
         - "2. Sınıf · Güz · Elektrik ve Elektronik Devreler"
@@ -38,6 +41,7 @@ body:
         - "2. Sınıf · Güz · Veri Yapıları"
         - "2. Sınıf · Güz · İş Sağlığı ve Güvenliği I"
         - "2. Sınıf · Güz · İngilizce III"
+        - "2. Sınıf · Güz · Başka ders…"
         - "2. Sınıf · Bahar · Mühendislik Matematiği"
         - "2. Sınıf · Bahar · Lojik Devreler ve Tasarımı"
         - "2. Sınıf · Bahar · Nesne Yönelimli Programlama II"
@@ -45,27 +49,40 @@ body:
         - "2. Sınıf · Bahar · Mesleki Yabancı Dil"
         - "2. Sınıf · Bahar · Proje Yönetimi ve Organizasyonu"
         - "2. Sınıf · Bahar · İş Sağlığı ve Güvenliği II"
+        - "2. Sınıf · Bahar · Başka ders…"
         - "3. Sınıf · Güz · Mikroişlemciler"
         - "3. Sınıf · Güz · Veri Tabanı Yönetimi"
         - "3. Sınıf · Güz · Sayısal Çözümleme"
         - "3. Sınıf · Güz · Algoritma Analizi"
         - "3. Sınıf · Güz · Yapay Zeka"
         - "3. Sınıf · Güz · Staj I"
+        - "3. Sınıf · Güz · Başka ders…"
         - "3. Sınıf · Bahar · Bilgisayar Mimarisi"
         - "3. Sınıf · Bahar · İşletim Sistemleri"
         - "3. Sınıf · Bahar · Sistem Programlama"
         - "3. Sınıf · Bahar · Biçimsel Diller ve Otomata Teorisi"
         - "3. Sınıf · Bahar · Bilgisayar Ağları"
         - "3. Sınıf · Bahar · Programlama Dilleri"
+        - "3. Sınıf · Bahar · Başka ders…"
         - "4. Sınıf · Güz · Dönem Projesi"
         - "4. Sınıf · Güz · Ağ ve Veri Güvenliği"
         - "4. Sınıf · Güz · Mühendislik Tasarımı"
         - "4. Sınıf · Güz · Staj II"
+        - "4. Sınıf · Güz · Başka ders…"
         - "4. Sınıf · Bahar · Bitirme Projesi"
         - "4. Sınıf · Bahar · Yazılım Mühendisliği"
         - "4. Sınıf · Bahar · Paralel ve Dağıtık Programlama"
+        - "4. Sınıf · Bahar · Başka ders…"
     validations:
       required: true
+  - type: input
+    id: tam-ders-adi
+    attributes:
+      label: Dersin tam adı
+      description: "Yalnızca Başka ders… seçtiysen doldur. Alan dışı veya yeni dersin resmî adını kod eklemeden yaz. Listeden bir ders seçtiysen boş bırak."
+      placeholder: "Örneğin Bilim Tarihi ve Felsefesi"
+    validations:
+      required: false
   - type: upload
     id: ekler
     attributes:

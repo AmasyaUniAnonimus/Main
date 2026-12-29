@@ -28,7 +28,7 @@
 ## Nasıl not gönderirim?
 
 1. GitHub hesabınla giriş yapıp **Ders Notu Gönder** butonuna tıkla.
-2. Başlığa konuyu yaz. Listeden sınıfını, dönemini ve dersini seç.
+2. Başlığa konuyu yaz. Listeden sınıfını, dönemini ve dersini seç. Dersin listede yoksa kendi dönemindeki **Başka ders…** seçeneğini seçip **Dersin tam adı** alanını doldur. Listedeki dersler için bu alanı boş bırak.
 3. Aynı derse ait dosyaları birlikte seç. Yükleme bitince **Create** düğmesine bas. Farklı bir ders için yeni form aç.
 
 **Tek gönderimde en fazla 10 dosya ve toplam 100 MB** yükleyebilirsin. PDF, DOCX, PPTX ve XLSX için dosya başına 25 MB, JPG ve PNG için 10 MB sınırı var.
