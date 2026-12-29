@@ -1,0 +1,75 @@
+name: Ders Notu Gönder
+description: Bilgisayar Mühendisliği ders notlarını tek seferde paylaş.
+title: "[Ders Notu] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Mühendislik Fakültesi · Bilgisayar Mühendisliği**
+
+        Başlığa konuyu yaz. Aynı dersin dosyalarını birlikte seç. Başka bir ders için yeni form aç.
+
+        **Ekler gönderim anında herkese açık olur.** Yalnızca yönetici onayından sonra ana arşive girer. Kişisel bilgileri kaldır ve sadece paylaşma hakkın olan dosyaları gönder.
+  - type: dropdown
+    id: ders
+    attributes:
+      label: Sınıf, dönem ve ders
+      options:
+        - "1. Sınıf · Güz · Algoritma ve Programlama I"
+        - "1. Sınıf · Güz · Bilgisayar Mühendisliğine Giriş"
+        - "1. Sınıf · Güz · Lineer Cebir"
+        - "1. Sınıf · Güz · Matematik I"
+        - "1. Sınıf · Güz · Fizik I"
+        - "1. Sınıf · Güz · Atatürk İlkeleri ve İnkılâp Tarihi I"
+        - "1. Sınıf · Güz · Türk Dili I"
+        - "1. Sınıf · Güz · İngilizce I"
+        - "1. Sınıf · Bahar · Algoritma ve Programlama II"
+        - "1. Sınıf · Bahar · Ayrık Matematik"
+        - "1. Sınıf · Bahar · Bilişim Hukuku ve Etiği"
+        - "1. Sınıf · Bahar · Matematik II"
+        - "1. Sınıf · Bahar · Fizik II"
+        - "1. Sınıf · Bahar · Atatürk İlkeleri ve İnkılâp Tarihi II"
+        - "1. Sınıf · Bahar · Türk Dili II"
+        - "1. Sınıf · Bahar · İngilizce II"
+        - "2. Sınıf · Güz · Diferansiyel Denklemler"
+        - "2. Sınıf · Güz · Matematik III"
+        - "2. Sınıf · Güz · Elektrik ve Elektronik Devreler"
+        - "2. Sınıf · Güz · Nesne Yönelimli Programlama I"
+        - "2. Sınıf · Güz · Veri Yapıları"
+        - "2. Sınıf · Güz · İş Sağlığı ve Güvenliği I"
+        - "2. Sınıf · Güz · İngilizce III"
+        - "2. Sınıf · Bahar · Mühendislik Matematiği"
+        - "2. Sınıf · Bahar · Lojik Devreler ve Tasarımı"
+        - "2. Sınıf · Bahar · Nesne Yönelimli Programlama II"
+        - "2. Sınıf · Bahar · Olasılık ve İstatistik"
+        - "2. Sınıf · Bahar · Mesleki Yabancı Dil"
+        - "2. Sınıf · Bahar · Proje Yönetimi ve Organizasyonu"
+        - "2. Sınıf · Bahar · İş Sağlığı ve Güvenliği II"
+        - "3. Sınıf · Güz · Mikroişlemciler"
+        - "3. Sınıf · Güz · Veri Tabanı Yönetimi"
+        - "3. Sınıf · Güz · Sayısal Çözümleme"
+        - "3. Sınıf · Güz · Algoritma Analizi"
+        - "3. Sınıf · Güz · Yapay Zeka"
+        - "3. Sınıf · Güz · Staj I"
+        - "3. Sınıf · Bahar · Bilgisayar Mimarisi"
+        - "3. Sınıf · Bahar · İşletim Sistemleri"
+        - "3. Sınıf · Bahar · Sistem Programlama"
+        - "3. Sınıf · Bahar · Biçimsel Diller ve Otomata Teorisi"
+        - "3. Sınıf · Bahar · Bilgisayar Ağları"
+        - "3. Sınıf · Bahar · Programlama Dilleri"
+        - "4. Sınıf · Güz · Dönem Projesi"
+        - "4. Sınıf · Güz · Ağ ve Veri Güvenliği"
+        - "4. Sınıf · Güz · Mühendislik Tasarımı"
+        - "4. Sınıf · Güz · Staj II"
+        - "4. Sınıf · Bahar · Bitirme Projesi"
+        - "4. Sınıf · Bahar · Yazılım Mühendisliği"
+        - "4. Sınıf · Bahar · Paralel ve Dağıtık Programlama"
+    validations:
+      required: true
+  - type: upload
+    id: ekler
+    attributes:
+      label: Ders dosyaları
+      description: "Aynı derse ait en fazla 10 dosyayı birlikte seç veya sürükle. PDF, DOCX, PPTX ve XLSX için dosya başına 25 MB, JPG ve PNG için 10 MB. Toplam en fazla 100 MB. Yükleme bitmeden gönderme."
+    validations:
+      required: true
