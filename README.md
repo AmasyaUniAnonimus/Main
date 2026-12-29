@@ -2,6 +2,8 @@
 
 Amasya Üniversitesi öğrencilerinin gönüllü olarak hazırladığı ortak ders arşivine hoş geldin! Bir konuyu anlamanı sağlayan tek sayfalık bir özet, aynı derse çalışan başka bir öğrencinin de işine yarayabilir.
 
+[![Ders Notu Gönder](https://img.shields.io/badge/Ders_Notu_G%C3%B6nder-167047?style=for-the-badge&logo=github&logoColor=white)](https://github.com/AmasyaUniAnonimus/Main/issues/new?template=ders-notu.yml)
+
 **[Notlara göz at](https://github.com/AmasyaUniAnonimus/Main) · [Not iste](https://github.com/AmasyaUniAnonimus/Main/issues/new?title=Not%20iste%C4%9Fi%20-%20) · [Hata bildir](https://github.com/AmasyaUniAnonimus/Main/issues/new?title=D%C3%BCzeltme%20-%20)**
 
 ## 💻 Bilgisayar Mühendisliği
@@ -15,7 +17,7 @@ Sınıf | Güz | Bahar
 3. Sınıf | [5. yarıyıl](M%C3%BChendislik%20Fak%C3%BCltesi/Bilgisayar%20M%C3%BChendisli%C4%9Fi/3.%20S%C4%B1n%C4%B1f/G%C3%BCz) | [6. yarıyıl](M%C3%BChendislik%20Fak%C3%BCltesi/Bilgisayar%20M%C3%BChendisli%C4%9Fi/3.%20S%C4%B1n%C4%B1f/Bahar)
 4. Sınıf | [7. yarıyıl](M%C3%BChendislik%20Fak%C3%BCltesi/Bilgisayar%20M%C3%BChendisli%C4%9Fi/4.%20S%C4%B1n%C4%B1f/G%C3%BCz) | [8. yarıyıl](M%C3%BChendislik%20Fak%C3%BCltesi/Bilgisayar%20M%C3%BChendisli%C4%9Fi/4.%20S%C4%B1n%C4%B1f/Bahar)
 
-Her dönemin sayfasında zorunlu dersleri ve ders kodlarını bulabilirsin. Ders klasörleri ilk not paylaşıldığında oluşturulur.
+Her dönemin sayfasında zorunlu dersleri ve ders kodlarını bulabilirsin. Ders klasörleri ilk not onaylandığında oluşturulur.
 
 ## 🔎 Aradığın notu nasıl bulursun?
 
@@ -27,10 +29,13 @@ Arşiv yeni kuruluyor. Aradığın not henüz yoksa **Not iste** bağlantısınd
 
 Ders özeti, kendi çözdüğün örnek sorular, çalışma kartları veya okunaklı el yazısı notlar paylaşabilirsin. Tüm dönemi tamamlaman gerekmiyor. Tek bir konu da yeterli.
 
-1. GitHub hesabına giriş yap ve sağ üstteki **Fork** düğmesiyle deponun bir kopyasını oluştur.
-2. Kendi kopyanda dersin klasörünü aç. Klasör yoksa **Add file → Create new file** ile örnekteki gibi bir dosya yolu yaz (`Mühendislik Fakültesi/Bilgisayar Mühendisliği/1. Sınıf/Güz/Matematik I/README.md`). Kısa bir ders açıklaması yazıp kaydet ve oluşan klasörü aç.
-3. **Add file → Upload files** ile notunu yükle ve **Commit changes** ile kaydet.
-4. Kendi kopyanın ana sayfasında **Contribute → Open pull request** seçeneğine tıkla. Başlığa ders ve konu adını yazıp **Create pull request** ile gönder. Önerin kabul edildiğinde notun ortak arşivde görünür.
+1. GitHub hesabınla [Ders Notu Gönder](https://github.com/AmasyaUniAnonimus/Main/issues/new?template=ders-notu.yml) formunu aç. Fork oluşturman gerekmez.
+2. Başlığa konuyu yaz ve listeden sınıfını, dönemini ve dersini seç.
+3. Aynı derse ait **en fazla 10 dosyayı birlikte** seç veya yükleme alanına sürükle. Yüklemeler bitince **Create** düğmesine bas. Başka bir ders için yeni form kullan.
+
+PDF, DOCX, PPTX ve XLSX dosyaları için sınır dosya başına 25 MB, JPG ve PNG için 10 MB. Bir gönderim toplamda 100 MB’ı geçmemeli.
+
+> **Ekler gönderildiğinde herkese açık olur.** Otomasyon tüm dosyaları tek bir değişiklik önerisinde toplar. Yönetici onayladığında dosyalar ders klasörüne birlikte eklenir. Reddedilmesi, yüklenen ekleri GitHub’dan silmez.
 
 ### Örnek klasör düzeni
 
